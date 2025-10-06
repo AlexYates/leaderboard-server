@@ -32,7 +32,7 @@
     knex seed:run --knexfile knexfile.ts
     ```
 
-6. Run the server, on: <http://localhost:3001>
+6. Build and run the server for `development`, on: <http://localhost:3001>
 
     ```bash
     pnpm dev
@@ -67,10 +67,12 @@
     --data '{"player_name": "Bob","items_acquired": 22,"events_triggered": 27,"play_duration": 39}'
     ```
 
-## TYPESCRIPT
-
-1. Create Typescript configuration.
+8. Build and start for `distribution`.
 
     ```bash
-    pnpm tsc --init
+    pnpm build
     ```  
+
+    ```bash
+    pnpm start
+    ```
