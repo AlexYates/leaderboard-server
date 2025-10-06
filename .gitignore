@@ -1,2 +1,4 @@
 .vscode
+/database
+/dist
 /node_modules

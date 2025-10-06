@@ -1,10 +1,22 @@
-// /index.js
+// /src/index
 
-const constants = require("./constants.js").constants;
+import path, { dirname } from 'path';
+import { fileURLToPath } from 'url';
 
-const path = require('path');
-const express = require('express');
-const knex = require('knex')(require('./knexfile').development);
+import express, { Request, Response, NextFunction } from 'express';
+import Knex from 'knex';
+
+// import knexConfig from './knexfile.js';
+import knexConfig from '../knexfile.js';
+
+import { Run, RunPayload } from './types/index.js';
+import { constants } from './constants.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// Initialise Knex with the development configuration
+const knex = Knex(knexConfig.development);
 
 const app = express();
 const PORT = process.env.PORT || 3001; // TODO: Pull the PORT in from ENV
@@ -13,13 +25,16 @@ const PORT = process.env.PORT || 3001; // TODO: Pull the PORT in from ENV
 app.use(express.json());
 
 // Static middleware for public directory
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // API endpoint for player's highest scored run
-app.get('/api/player/best-run/:playerName', async (req, res) => {
+app.get('/api/player/best-run/:playerName', async (
+    req: Request<{ playerName: String }>,
+    res: Response<Run | { error: String }>
+) => {
     const { playerName } = req.params;
     try {
-        const bestRun = await knex(constants.table_name)
+        const bestRun = await knex<Run>(constants.table_name)
             .where(constants.column_player_name, playerName)
             .orderBy(constants.column_score_calculated, 'desc')
             .first();
@@ -30,7 +45,10 @@ app.get('/api/player/best-run/:playerName', async (req, res) => {
 });
 
 // API endpoint for the triptych data
-app.get('/api/player/personal-bests/:playerName', async (req, res) => {
+app.get('/api/player/personal-bests/:playerName', async (
+    req: Request<{ playerName: string }>,
+    res: Response
+) => {
     const { playerName } = req.params;
     try {
 
@@ -50,7 +68,10 @@ app.get('/api/player/personal-bests/:playerName', async (req, res) => {
 });
 
 // API endpoint for the top-ten players
-app.get('/api/leaderboard/top-ten', async (req, res) => {
+app.get('/api/leaderboard/top-ten', async (
+    req: Request,
+    res: Response<Run[] | { error: string }>
+) => {
     try {
         const topTen = await knex(constants.table_name)
             .orderBy(constants.column_score_calculated, 'desc')
@@ -63,7 +84,10 @@ app.get('/api/leaderboard/top-ten', async (req, res) => {
 
 
 // API endpoint to POST data for a player's run
-app.post('/api/run', async (req, res) => {
+app.post('/api/run', async (
+    req: Request<{}, {}, RunPayload>,
+    res: Response
+) => {
     // We expect the body to contain the raw data keys from the front-end/game
     const {
         player_name,
@@ -82,27 +106,21 @@ app.post('/api/run', async (req, res) => {
         return res.status(400).json({ error: 'Play duration must be greater than zero.' });
     }
 
-    // Prepare data for insertion using the database column names from constants
-    const newRun = {
-        [constants.column_player_name]: player_name,
-        [constants.column_items_acquired]: items_acquired,
-        [constants.column_events_triggered]: events_triggered,
-        [constants.column_play_duration]: play_duration,
-        // NOTE: The database will automatically calculate the score
-    };
+    // Prepare data 
+    const newRun: RunPayload = { player_name, items_acquired, events_triggered, play_duration, };
 
     try {
         // Insert the new run and return the Run_Index of the new row
 
         // Knex returns [{ run_index: 105 }]
-        const returnedData = await knex(constants.table_name).insert(newRun, [constants.column_run_index]);
+        const returnedData = await knex<Run>(constants.table_name).insert(newRun, [constants.column_run_index]);
         // Get the first object from the array
         const insertedRowObject = returnedData[0];
         // Extract the VALUE from the object
         const runIndex = insertedRowObject[constants.column_run_index];
 
         // Fetch the complete inserted record (including the calculated_score)
-        const insertedRun = await knex(constants.table_name)
+        const insertedRun = await knex<Run>(constants.table_name)
             .where(constants.column_run_index, runIndex)
             .first();
 
@@ -118,8 +136,12 @@ app.post('/api/run', async (req, res) => {
 });
 
 // Custom error handling
-// app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
-app.use((err, req, res, next) => {
+app.use((
+    err: Error,
+    _req: Request,
+    res: Response,
+    next: NextFunction,
+) => {
     // Check if the error is a SyntaxError thrown by the JSON parser
     // The 'status' property is added by the body-parser middleware (used by express.json)
     // if (err instanceof SyntaxError && 'status' in err && (err as any).status === 400) {

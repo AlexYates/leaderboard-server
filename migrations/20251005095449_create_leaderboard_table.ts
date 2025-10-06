@@ -1,12 +1,10 @@
-// migrations/20251005095449_create_leaderboard_table.js
+// migrations/20251005095449_create_leaderboard_table
 
-const constants = require("../constants.js").constants;
+import type { Knex } from "knex";
 
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.up = function (knex) {
+import { constants } from "../src/constants.js";
+
+export async function up(knex: Knex): Promise<void> {
 
     const generatedSQL = `FLOAT GENERATED ALWAYS AS (CASE WHEN ${constants.column_play_duration} > 0 THEN CAST(${constants.column_items_acquired} + ${constants.column_events_triggered} AS REAL) / ${constants.column_play_duration} ELSE 0 END) STORED`;
 
@@ -28,11 +26,7 @@ exports.up = function (knex) {
 
 };
 
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.down = function (knex) {
+export async function down(knex: Knex): Promise<void> {
 
     return knex.schema.dropTable(constants.table_name);
 

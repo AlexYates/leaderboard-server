@@ -1,29 +1,23 @@
-// seeds/01_initial_data.js
+// /seeds/00_example
 
-const constants = require("../constants.js").constants;
+import { Knex } from 'knex';
 
-/**
- * Generates a random integer between a min and max value (inclusive).
- * @param {number} min - The minimum value.
- * @param {number} max - The maximum value.
- * @returns {number} A random integer.
- */
-function getRandomInt(min, max) {
+import { RunPayload } from '../src/types/index.js';
+import { constants } from '../src/constants.js';
+
+function getRandomInt(min: number, max: number) {
   min = Math.ceil(min);
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-/**
- * Generates an array of player run objects for seeding the database.
- * @param {number} count - The number of seed data records to generate.
- * @returns {Array<Object>} An array of player run objects.
- */
-function generateSeedData(count) {
+function generateSeedData(
+  count: number // NOTE: Must be an Integer
+): RunPayload[] {
   const playerNames = ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve', 'Frank', 'Grace', 'Heidi', 'Ivan', 'Judy', 'Mallory', 'Oscar', 'Peggy', 'Trent', 'Walter'];
-  const generatedData = [];
+  const generatedData: RunPayload[] = [];
 
-  for (let i = 0; i < count; i++) {
+  for (let i: number = 0; i < count; i++) {
     const runData = {
       player_name: playerNames[getRandomInt(0, playerNames.length - 1)],
       items_acquired: getRandomInt(5, 50),
@@ -36,12 +30,7 @@ function generateSeedData(count) {
   return generatedData;
 }
 
-
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> } 
- */
-exports.seed = async function (knex) {
+export const seed = async function (knex: Knex): Promise<void> {
   // Deletes ALL existing entries from the constants.table_name table
   await knex(constants.table_name).del();
 
