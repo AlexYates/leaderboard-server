@@ -10,5 +10,5 @@
     "ignore": [
         "src/**/*.spec.ts"
     ],
-    "exec": "node --loader ts-node/esm ./src/index.ts --trace-warnings --trace-deprecation"
+    "exec": "tsx ./src/index.ts --trace-warnings --trace-deprecation"
 }

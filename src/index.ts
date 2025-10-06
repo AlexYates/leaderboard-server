@@ -6,7 +6,6 @@ import { fileURLToPath } from 'url';
 import express, { Request, Response, NextFunction } from 'express';
 import Knex from 'knex';
 
-// import knexConfig from './knexfile.js';
 import knexConfig from '../knexfile.js';
 
 import { Run, RunPayload } from './types/index.js';
