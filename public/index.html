@@ -1,0 +1,234 @@
+<!-- index.html -->
+
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Leaderboard</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: #f4f4f9;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1,
+      h2 {
+        color: #1a1a1a;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 10px;
+        margin-top: 30px;
+      }
+      h1 {
+        font-size: 2em;
+        margin-top: 0;
+      }
+      h2 {
+        font-size: 1.5em;
+      }
+
+      /* Triptych Cards */
+      .triptych {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      }
+      .card-title {
+        font-weight: bold;
+        font-size: 1.2em;
+        margin: 0 0 10px 0;
+      }
+      .card-value {
+        font-size: 2em;
+        font-weight: bold;
+        color: #007bff;
+      }
+      .card-description {
+        font-size: 0.9em;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background-color: #f7f7f7;
+        text-transform: capitalize;
+      }
+      tbody tr:hover {
+        background-color: #f1f1f1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Player Leaderboard</h1>
+
+      <!-- Section 2: Triptych -->
+      <h2>Your Personal Bests</h2>
+      <div class="triptych">
+        <div class="card">
+          <p class="card-title">Your Fastest Run</p>
+          <p class="card-value" id="fastest-run-value">Loading...</p>
+          <p class="card-description" id="fastest-run-index"></p>
+        </div>
+        <div class="card">
+          <p class="card-title">Most Eventful Run</p>
+          <p class="card-value" id="most-eventful-value">Loading...</p>
+          <p class="card-description" id="most-eventful-index"></p>
+        </div>
+        <div class="card">
+          <p class="card-title">Your Greediest Run</p>
+          <p class="card-value" id="greediest-run-value">Loading...</p>
+          <p class="card-description" id="greediest-run-index"></p>
+        </div>
+      </div>
+
+      <!-- Section 1: Player's Best Run -->
+      <h2>Your Highest Scored Run</h2>
+      <table id="player-best-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+
+      <!-- Section 3: Top Ten -->
+      <h2>Top Ten Players</h2>
+      <table id="top-ten-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <script>
+      // Use a placeholder for the current player's name
+
+      const currentPlayerName = "Peggy"; // TODO: // get this from the URL
+
+      // Helper function to create table rows from data
+      function createTable(tableId, data, includeRank = false) {
+        const table = document.getElementById(tableId);
+        const thead = table.querySelector("thead");
+        const tbody = table.querySelector("tbody");
+        thead.innerHTML = ""; // Clear previous headers
+        tbody.innerHTML = ""; // Clear previous data
+
+        if (!data || data.length === 0) return;
+
+        const dataArray = Array.isArray(data) ? data : [data];
+        const headers = Object.keys(dataArray[0]).map((h) =>
+          h.replace(/_/g, " ")
+        );
+
+        // Create Header Row
+        const headerRow = document.createElement("tr");
+        if (includeRank) {
+          const rankHeader = document.createElement("th");
+          rankHeader.textContent = "Rank";
+          headerRow.appendChild(rankHeader);
+        }
+        headers.forEach((headerText) => {
+          const header = document.createElement("th");
+          header.textContent = headerText;
+          headerRow.appendChild(header);
+        });
+        thead.appendChild(headerRow);
+
+        // Create Data Rows
+        dataArray.forEach((rowData, index) => {
+          const row = document.createElement("tr");
+          if (includeRank) {
+            const rankCell = document.createElement("td");
+            rankCell.textContent = index + 1;
+            row.appendChild(rankCell);
+          }
+          for (const key in rowData) {
+            const cell = document.createElement("td");
+            // Round numeric values for display
+            let value = rowData[key];
+            if (typeof value === "number") {
+              value = parseFloat(value.toFixed(4));
+            }
+            cell.textContent = value;
+            row.appendChild(cell);
+          }
+          tbody.appendChild(row);
+        });
+      }
+
+      // Fetch and display all data when the page loads
+      document.addEventListener("DOMContentLoaded", () => {
+        // Fetch Personal Bests (Triptych)
+        fetch(`/api/player/personal-bests/${currentPlayerName}`)
+          .then((response) => response.json())
+          .then((data) => {
+            document.getElementById(
+              "fastest-run-value"
+            ).textContent = `${data.fastestRun.value} min`;
+            document.getElementById(
+              "fastest-run-index"
+            ).textContent = `Run Index: ${data.fastestRun.run_index}`;
+
+            document.getElementById(
+              "most-eventful-value"
+            ).textContent = `${data.mostEventful.value} Events`;
+            document.getElementById(
+              "most-eventful-index"
+            ).textContent = `Run Index: ${data.mostEventful.run_index}`;
+
+            document.getElementById(
+              "greediest-run-value"
+            ).textContent = `${data.greediestRun.value} Items`;
+            document.getElementById(
+              "greediest-run-index"
+            ).textContent = `Run Index: ${data.greediestRun.run_index}`;
+          })
+          .catch((err) => console.error("Failed to load personal bests:", err));
+
+        // Fetch Player's Best Run
+        fetch(`/api/player/best-run/${currentPlayerName}`)
+          .then((response) => response.json())
+          .then((data) => createTable("player-best-table", data))
+          .catch((err) =>
+            console.error("Failed to load player best run:", err)
+          );
+
+        // Fetch Top Ten Leaderboard
+        fetch("/api/leaderboard/top-ten")
+          .then((response) => response.json())
+          .then((data) => createTable("top-ten-table", data, true)) // 'true' to include rank
+          .catch((err) =>
+            console.error("Failed to load top ten leaderboard:", err)
+          );
+      });
+    </script>
+  </body>
+</html>
