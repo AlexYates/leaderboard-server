@@ -1,7 +1,6 @@
 // /seeds/01_initial_data
 
 import { Knex } from 'knex';
-
 import { RunPayload } from '../src/types/index.js';
 import { constants } from '../src/constants.js';
 

@@ -1,7 +1,6 @@
 // migrations/20251005095449_create_leaderboard_table
 
 import type { Knex } from "knex";
-
 import { constants } from "../src/constants.js";
 
 export async function up(knex: Knex): Promise<void> {

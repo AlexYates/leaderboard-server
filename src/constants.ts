@@ -1,4 +1,4 @@
-// /src/types/constants
+// /src/constants
 
 export const constants = {
     table_name: 'runs',

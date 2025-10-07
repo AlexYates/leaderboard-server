@@ -17,19 +17,19 @@
 3. Run database migrations and create a SQLite3 database in `/database/`.
 
     ```bash
-    knex migrate:latest --knexfile knexfile.ts
+    pnpm db:migrate
     ```
 
 4. NOTE: This will overwrite `/seeds/01_initial_data.ts`. Knex will create empty seed data in `/seeds/`, update it with data; see `/seeds/00_example.ts.txt`.
 
     ```bash
-    $knex seed:make 01_initial_data
+    pnpm run knex -- seed:make 01_initial_data
     ```
 
 5. Populate the SQLite3 database in `/database/` with your seed data.
 
     ```bash
-    knex seed:run --knexfile knexfile.ts
+    pnpm db:seed
     ```
 
 6. Build and run the server for `development`, on: <http://localhost:3001>

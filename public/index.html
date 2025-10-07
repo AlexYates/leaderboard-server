@@ -7,26 +7,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Leaderboard</title>
     <style>
+      :root {
+        --bg-color: #f4f4f9;
+        --text-color: #333;
+        --container-bg: #fff;
+        --heading-color: #1a1a1a;
+        --border-color: #ddd;
+        --primary-color: #007bff;
+        --table-header-bg: #f7f7f7;
+        --table-row-hover-bg: #f1f1f1;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #121212;
+          --text-color: #e0e0e0;
+          --container-bg: #1e1e1e;
+          --heading-color: #ffffff;
+          --border-color: #3a3a3a;
+          --primary-color: #3391ff; /* Lighter blue for better contrast */
+          --table-header-bg: #252525;
+          --table-row-hover-bg: #2a2a2a;
+          --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      /* Manual dark theme class */
+      body.dark-mode {
+        --bg-color: #121212;
+        --text-color: #e0e0e0;
+        --container-bg: #1e1e1e;
+        --heading-color: #ffffff;
+        --border-color: #3a3a3a;
+        --primary-color: #3391ff;
+        --table-header-bg: #252525;
+        --table-row-hover-bg: #2a2a2a;
+        --shadow-color: rgba(0, 0, 0, 0.5);
+      }
+
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           Helvetica, Arial, sans-serif;
-        background-color: #f4f4f9;
-        color: #333;
+        background-color: var(--bg-color);
+        color: var(--text-color);
         margin: 0;
         padding: 20px;
+        transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
       }
       .container {
         max-width: 1000px;
         margin: auto;
-        background: #fff;
+        background: var(--container-bg);
         padding: 20px;
         border-radius: 8px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 2px 10px var(--shadow-color);
       }
       h1,
       h2 {
-        color: #1a1a1a;
-        border-bottom: 2px solid #e0e0e0;
+        color: var(--heading-color);
+        border-bottom: 2px solid var(--border-color);
         padding-bottom: 10px;
         margin-top: 30px;
       }
@@ -38,7 +78,6 @@
         font-size: 1.5em;
       }
 
-      /* Triptych Cards */
       .triptych {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -46,7 +85,7 @@
         margin-bottom: 30px;
       }
       .card {
-        border: 1px solid #ddd;
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         padding: 20px;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
@@ -59,15 +98,14 @@
       .card-value {
         font-size: 2em;
         font-weight: bold;
-        color: #007bff;
+        color: var(--primary-color);
       }
       .card-description {
         font-size: 0.9em;
-        color: #666;
+        color: #888;
         margin-top: 5px;
       }
 
-      /* Tables */
       table {
         width: 100%;
         border-collapse: collapse;
@@ -77,14 +115,28 @@
       td {
         padding: 12px;
         text-align: left;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid var(--border-color);
       }
       th {
-        background-color: #f7f7f7;
+        background-color: var(--table-header-bg);
         text-transform: capitalize;
       }
       tbody tr:hover {
-        background-color: #f1f1f1;
+        background-color: var(--table-row-hover-bg);
+      }
+
+      /* Theme Toggle Button Style */
+      .theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 8px 12px;
+        background-color: var(--container-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.8em;
       }
     </style>
   </head>
@@ -92,7 +144,7 @@
     <div class="container">
       <h1>Player Leaderboard</h1>
 
-      <!-- Section 2: Triptych -->
+      <!-- Triptych -->
       <h2>Your Personal Bests</h2>
       <div class="triptych">
         <div class="card">
@@ -112,14 +164,14 @@
         </div>
       </div>
 
-      <!-- Section 1: Player's Best Run -->
+      <!-- Best Run -->
       <h2>Your Highest Scored Run</h2>
       <table id="player-best-table">
         <thead></thead>
         <tbody></tbody>
       </table>
 
-      <!-- Section 3: Top Ten -->
+      <!-- Top Ten -->
       <h2>Top Ten Players</h2>
       <table id="top-ten-table">
         <thead></thead>
@@ -128,11 +180,8 @@
     </div>
 
     <script>
-      // Use a placeholder for the current player's name
-
       const currentPlayerName = "Peggy"; // TODO: // get this from the URL
 
-      // Helper function to create table rows from data
       function createTable(tableId, data, includeRank = false) {
         const table = document.getElementById(tableId);
         const thead = table.querySelector("thead");
@@ -185,7 +234,7 @@
 
       // Fetch and display all data when the page loads
       document.addEventListener("DOMContentLoaded", () => {
-        // Fetch Personal Bests (Triptych)
+        // Triptych
         fetch(`/api/player/personal-bests/${currentPlayerName}`)
           .then((response) => response.json())
           .then((data) => {
@@ -212,7 +261,7 @@
           })
           .catch((err) => console.error("Failed to load personal bests:", err));
 
-        // Fetch Player's Best Run
+        // Best Run
         fetch(`/api/player/best-run/${currentPlayerName}`)
           .then((response) => response.json())
           .then((data) => createTable("player-best-table", data))
@@ -220,7 +269,7 @@
             console.error("Failed to load player best run:", err)
           );
 
-        // Fetch Top Ten Leaderboard
+        // Top Ten
         fetch("/api/leaderboard/top-ten")
           .then((response) => response.json())
           .then((data) => createTable("top-ten-table", data, true)) // 'true' to include rank
