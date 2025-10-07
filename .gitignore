@@ -1,5 +1,5 @@
 .vscode
-/database
+/database/*.sqlite3
 /dist
 /node_modules
 .env.*
