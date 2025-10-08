@@ -45,26 +45,10 @@
     /api/leaderboard/top-ten:  <http://localhost:3001/api/leaderboard/top-ten>
     ```
 
-7. Manually check the API endpoints, with the `/test/api.http` calls.
+7. Run tests in watch-mode.
 
     ```bash
-    curl --request GET \
-    --url http://localhost:3001/api/player/best-run/Peggy \
-    --header 'user-agent: vscode-restclient'
-    
-    curl --request GET \
-    --url http://localhost:3001/api/player/personal-bests/Peggy \
-    --header 'user-agent: vscode-restclient'    
-
-    curl --request GET \
-    --url http://localhost:3001/api/leaderboard/top-ten \
-    --header 'user-agent: vscode-restclient'
-
-    curl --request POST \
-    --url http://localhost:3001/api/run \
-    --header 'content-type: application/json' \
-    --header 'user-agent: vscode-restclient' \
-    --data '{"player_name": "Bob","items_acquired": 22,"events_triggered": 27,"play_duration": 39}'
+    pnpm test
     ```
 
 8. Build and start for `distribution`.
