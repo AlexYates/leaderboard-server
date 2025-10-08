@@ -3,11 +3,15 @@
 import path from 'path';
 import dotenv from 'dotenv';
 
+import Knex from 'knex';
+import knexConfig from '../knexfile.js';
+import { createApp } from './app.js';
+
+const knex = Knex(knexConfig.development);
+const app = createApp(knex);
+
 const envPath = path.resolve(process.cwd(), `.env.${process.env.NODE_ENV || 'development'}`);
 dotenv.config({ path: envPath });
-console.log(`Loading environment from: ${envPath}`);
-
-import app from './app.js';
 
 const PORT = process.env.PORT || 3001;
 

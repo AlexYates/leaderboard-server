@@ -19,6 +19,5 @@ module.exports = {
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
-  setupFilesAfterEnv: ['./tests/setup.ts'],
   testMatch: ['**/tests/**/*.test.ts'],
 };

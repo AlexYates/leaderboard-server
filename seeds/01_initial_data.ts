@@ -31,7 +31,7 @@ function generateSeedData(
 
 export const seed = async function (knex: Knex): Promise<void> {
   // Deletes ALL existing entries from the constants.table_name table
-  await knex(constants.table_name).del();
+  await knex(constants.table_runs).del();
 
   // Generate 100 new records
   const newSeedData = generateSeedData(100);
@@ -45,5 +45,5 @@ export const seed = async function (knex: Knex): Promise<void> {
   });
 
   // Inserts the generated seed entries
-  await knex(constants.table_name).insert(newSeedData);
+  await knex(constants.table_runs).insert(newSeedData);
 };

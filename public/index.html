@@ -180,7 +180,7 @@
     </div>
 
     <script>
-      const currentPlayerName = "Peggy"; // TODO: // get this from the URL
+      const currentPlayerName = window.location.pathname.split("/").pop(); // "Peggy";
 
       function createTable(tableId, data, includeRank = false) {
         const table = document.getElementById(tableId);
