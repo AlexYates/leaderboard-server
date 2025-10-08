@@ -142,7 +142,7 @@
   </head>
   <body>
     <div class="container">
-      <h1>Player Leaderboard</h1>
+      <h1>User Leaderboard</h1>
 
       <!-- Triptych -->
       <h2>Your Personal Bests</h2>
@@ -166,13 +166,13 @@
 
       <!-- Best Run -->
       <h2>Your Highest Scored Run</h2>
-      <table id="player-best-table">
+      <table id="user-best-table">
         <thead></thead>
         <tbody></tbody>
       </table>
 
       <!-- Top Ten -->
-      <h2>Top Ten Players</h2>
+      <h2>Top Ten Users</h2>
       <table id="top-ten-table">
         <thead></thead>
         <tbody></tbody>
@@ -180,7 +180,8 @@
     </div>
 
     <script>
-      const currentPlayerName = window.location.pathname.split("/").pop(); // "Peggy";
+      const currentUserName =
+        window.location.pathname.split("/").pop() || "Godot";
 
       function createTable(tableId, data, includeRank = false) {
         const table = document.getElementById(tableId);
@@ -235,7 +236,7 @@
       // Fetch and display all data when the page loads
       document.addEventListener("DOMContentLoaded", () => {
         // Triptych
-        fetch(`/api/player/personal-bests/${currentPlayerName}`)
+        fetch(`/api/user/personal-bests/${currentUserName}`)
           .then((response) => response.json())
           .then((data) => {
             document.getElementById(
@@ -262,12 +263,10 @@
           .catch((err) => console.error("Failed to load personal bests:", err));
 
         // Best Run
-        fetch(`/api/player/best-run/${currentPlayerName}`)
+        fetch(`/api/user/best-run/${currentUserName}`)
           .then((response) => response.json())
-          .then((data) => createTable("player-best-table", data))
-          .catch((err) =>
-            console.error("Failed to load player best run:", err)
-          );
+          .then((data) => createTable("user-best-table", data))
+          .catch((err) => console.error("Failed to load user best run:", err));
 
         // Top Ten
         fetch("/api/leaderboard/top-ten")

@@ -15,11 +15,11 @@ export const authenticateToken = (
         return res.status(401).json({ error: "No token provided." }); // Unauthorized
     }
 
-    jwt.verify(token, process.env.JWT_SECRET as string, (err: any, player: any) => {
+    jwt.verify(token, process.env.JWT_SECRET as string, (err: any, user: any) => {
         if (err) {
             return res.status(403).json({ error: "Token is not valid." }); // Forbidden
         }
-        req.player = player;
+        req.user = user;
         next();
     });
 };

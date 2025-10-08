@@ -17,8 +17,8 @@ const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
     console.log(`Server is running on: http://localhost:${PORT}`);
-    console.log(`- GET\t\t/api/player/best-run/:playerName`);
-    console.log(`- GET\t\t/api/player/personal-bests/:playerName`);
+    console.log(`- GET\t\t/api/user/best-run/:userName`);
+    console.log(`- GET\t\t/api/user/personal-bests/:userName`);
     console.log(`- GET\t\t/api/leaderboard/top-ten`);
     console.log(`- POST\t\t/api/run`);
 });

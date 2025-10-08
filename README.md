@@ -2,7 +2,7 @@
 
 ## TYPESCRIPT
 
-1. Install package dependencies.
+1. Install package dependencies; should you need to make any globally available (`pnpm add -g ...`) check the dev-dependencies in `package.json`.
 
     ```bash
     pnpm i
@@ -20,19 +20,13 @@
     pnpm db:migrate
     ```
 
-4. NOTE: This will overwrite `/seeds/01_initial_data.ts`. Knex will create empty seed data in `/seeds/`, update it with data; see `/seeds/00_example.ts.txt`.
-
-    ```bash
-    pnpm run knex -- seed:make 01_initial_data
-    ```
-
-5. Populate the SQLite3 database in `/database/` with your seed data.
+4. Populate the SQLite3 database in `/database/` with your seed data.
 
     ```bash
     pnpm db:seed
     ```
 
-6. Build and run the server for `development`, on: <http://localhost:3001>
+5. Build and run the server for `development`, on: <http://localhost:3001>
 
     ```bash
     pnpm dev
@@ -40,18 +34,19 @@
 
     ```bash
     Server is running on: http://localhost:3001
-    /api/player/best-run/:playerName:  <http://localhost:3001/api/player/best-run/:playerName>
-    /api/player/personal-bests/:playerName:  <http://localhost:3001/api/player/personal-bests/:playerName>
-    /api/leaderboard/top-ten:  <http://localhost:3001/api/leaderboard/top-ten>
+    - GET           /api/user/best-run/:userName
+    - GET           /api/user/personal-bests/:userName
+    - GET           /api/leaderboard/top-ten
+    - POST          /api/run
     ```
 
-7. Run tests in watch-mode.
+6. Run tests in watch-mode.
 
     ```bash
     pnpm test
     ```
 
-8. Build and start for `distribution`.
+7. Build into, and start serving from `dist`.
 
     ```bash
     pnpm build
