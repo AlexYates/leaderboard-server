@@ -19,6 +19,7 @@
 4. Run database migrations and create a SQLite3 database in `/database/`.
 
     ```bash
+    mkdir database
     pnpm db:migrate
     ```
 

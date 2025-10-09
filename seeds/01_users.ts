@@ -14,7 +14,7 @@ export const seed = async function (knex: Knex): Promise<void> {
     { username: 'Alice', password_hash: await bcrypt.hash('password123', 10) },
     { username: 'Bob', password_hash: await bcrypt.hash('password123', 10) },
     { username: 'Charlie', password_hash: await bcrypt.hash('password123', 10) },
-    { username: 'TEST', password_hash: await bcrypt.hash('password123', 10) },
+    { username: 'Godot', password_hash: await bcrypt.hash('Godot', 10) },
   ] as Omit<User, 'id'>[]);
 
 };
