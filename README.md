@@ -8,25 +8,27 @@
     pnpm i
     ```
 
-2. Remove any `*.sqlite` files that exist in `/database/`.
+2. Create appopriate `.env.development` and `.env.development` files, using `.env.example` as a basis.
+
+3. Remove any `*.sqlite` files that exist in `/database/`.
 
     ```bash
     rm ./database/*.sqlite3
     ```
 
-3. Run database migrations and create a SQLite3 database in `/database/`.
+4. Run database migrations and create a SQLite3 database in `/database/`.
 
     ```bash
     pnpm db:migrate
     ```
 
-4. Populate the SQLite3 database in `/database/` with your seed data.
+5. Populate the SQLite3 database in `/database/` with your seed data.
 
     ```bash
     pnpm db:seed
     ```
 
-5. Build and run the server for `development`, on: <http://localhost:3001>
+6. Build and run the server for `development`, on: <http://localhost:3001>
 
     ```bash
     pnpm dev
@@ -40,13 +42,13 @@
     - POST          /api/run
     ```
 
-6. Run tests in watch-mode.
+7. Run tests in watch-mode.
 
     ```bash
     pnpm test
     ```
 
-7. Build into, and start serving from `dist`.
+8. Build into, and start serving from `dist`.
 
     ```bash
     pnpm build

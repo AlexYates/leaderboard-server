@@ -1,7 +1,8 @@
 // /tests/api.test.ts
 
 import dotenv from 'dotenv';
-dotenv.config({ path: '.env.development' });
+assert(dotenv.config({ path: '.env.development' }).parsed);
+
 import { afterAll, beforeEach, describe, expect, it } from '@jest/globals';
 import request from 'supertest';
 import Knex from 'knex';
@@ -10,6 +11,7 @@ import knexConfig from '../knexfile.js';
 import { RunPayload, User } from '../src/types/index.js';
 import { createApp } from '../src/app.js';
 import { constants } from '../src/constants.js';
+import { assert } from 'console';
 
 const testKnex = Knex(knexConfig.test);
 const app = createApp(testKnex);

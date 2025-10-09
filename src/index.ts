@@ -1,5 +1,6 @@
 // /src/index
 
+import assert from 'assert';
 import path from 'path';
 import dotenv from 'dotenv';
 
@@ -11,7 +12,7 @@ const knex = Knex(knexConfig.development);
 const app = createApp(knex);
 
 const envPath = path.resolve(process.cwd(), `.env.${process.env.NODE_ENV || 'development'}`);
-dotenv.config({ path: envPath });
+assert(dotenv.config({ path: envPath }).parsed);
 
 const PORT = process.env.PORT || 3001;
 

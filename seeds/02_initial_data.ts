@@ -1,4 +1,4 @@
-// /seeds/02_initial_runs_data
+// /seeds/02_initial_data
 
 import { Knex } from 'knex';
 
