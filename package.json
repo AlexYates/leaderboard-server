@@ -11,6 +11,7 @@
     "dev": "npm run start:dev",
     "test": "cross-env NODE_ENV=test node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles --watch",
     "knex": "tsx ./node_modules/knex/bin/cli.js --knexfile knexfile.ts",
+    "db:clear": "rm ./database/*.sqlite3",
     "db:migrate": "pnpm run knex -- migrate:latest",
     "db:seed": "pnpm run knex -- seed:run"
   },
